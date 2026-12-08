@@ -3385,3 +3385,17 @@ body, .app { background: var(--case); color: var(--ink); }
 @media (max-width: 860px) {
   .hero-product { max-width: 260px; }
 }
+@media (max-width: 860px) {
+  .hero { min-height: 0; padding: 28px 18px 36px; }
+}
+/* headline: three clean lines */
+.hero-copy h1 { white-space: nowrap; max-width: none; }
+
+@media (max-width: 860px) {
+  .hero-copy h1 { font-size: clamp(20px, 5.8vw, 28px); line-height: 1.12; }
+}
+
+@media (min-width: 861px) {
+  .hero-copy { max-width: none; }
+  .hero-copy h1 { font-size: clamp(32px, 3.6vw, 46px); }
+}
