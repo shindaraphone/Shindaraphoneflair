@@ -1179,7 +1179,6 @@ function Modal({ children, onClose, wide = false, processing = false, skeleton =
 function SkeletonCard() {
   return (
     <div className="product-card skeleton-card">
-      <ChristmasEffects />
       <div className="skeleton-box skeleton-image" />
       <div className="product-content">
         <div className="skeleton-box skeleton-line" style={{ width: "40%" }} />
