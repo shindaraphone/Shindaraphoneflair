@@ -4,6 +4,7 @@
 
 
 import React, {
+<ChristmasEffects />
   useCallback,
   useEffect,
   useMemo,
