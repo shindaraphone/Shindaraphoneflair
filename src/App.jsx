@@ -996,7 +996,7 @@ const getDeliveryEstimate = (state, city, method = "delivery") => {
   const max = sameRegion && majorCity ? 3 : sameRegion ? 4 : 7;
   return { min, max, label: `Delivery in ${min}–${max} business days` };
 };
-<ChristmasEffects />
+
 
 /* =========================================================
    HELPERS
@@ -1245,6 +1245,7 @@ export default function App() {
       return JSON.parse(localStorage.getItem("shindara-guest-cart") || "[]");
     } catch {
       return [];
+      <ChristmasEffects />
     }
   });
   const [orders, setOrders] = useState([]);
