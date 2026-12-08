@@ -4869,8 +4869,9 @@ const heroProduct = useMemo(
                 <span className="hero-message-line hero-message-here">HERE<span>.</span></span>
               </div>
               </div>
-            </div>
+            )}
           </div>
+            
         </section>
 
         {/* =================================================
