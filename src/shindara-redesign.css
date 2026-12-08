@@ -3314,3 +3314,26 @@ body, .app { background: var(--case); color: var(--ink); }
 .trust-strip-item strong { color: #fff; }
 .trust-strip-item small { color: #a9a1bd; }
 .trust-strip-item > span { color: var(--accent-light); }
+/* ---------- MOBILE: match the mockup's compact layout ---------- */
+
+@media (max-width: 860px) {
+  .announcement-track { font-size: 10px; }
+
+  .header { padding: 10px 14px; gap: 8px; }
+  .header-search { height: 38px; min-height: 38px; padding: 0 12px; }
+  .header-search input { font-size: 14px; }
+
+  .hero { min-height: 0; padding: 28px 18px 64px; gap: 8px; }
+  .hero-eyebrow-plain { font-size: 10px; letter-spacing: .14em; margin-bottom: 8px; }
+  .hero-copy h1 { font-size: 26px; line-height: 1.1; margin: 6px 0 10px; max-width: none; }
+  .hero-copy p { font-size: 13px; margin-bottom: 16px; }
+
+  .hero-buttons { flex-direction: row; flex-wrap: nowrap; gap: 8px; margin-bottom: 16px; align-items: stretch; }
+  .hero-buttons .btn-primary,
+  .hero-buttons .btn-secondary { flex: 1; padding: 12px 10px; font-size: 11px; white-space: nowrap; }
+
+  .hero-trust { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 0; padding-top: 0; }
+  .hero-trust > div { padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 12.5px; }
+
+  .hero-art { min-height: 0; height: auto; }
+}
