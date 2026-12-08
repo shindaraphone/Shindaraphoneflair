@@ -1,10 +1,10 @@
 // App.js — SHINDARA PHONEFLAIR COMPLETE REDESIGN
 // Supabase + Cart + WhatsApp Orders + Order Tracking
 // Mobile-first / responsive / Nigerian states + cities
-
+<ChristmasEffects />
 
 import React, {
-<ChristmasEffects />
+import ChristmasEffects from "./ChristmasEffects";
   useCallback,
   useEffect,
   useMemo,
