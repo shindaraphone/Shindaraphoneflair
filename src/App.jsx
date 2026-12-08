@@ -4804,7 +4804,7 @@ const heroProduct = useMemo(
             HERO
             ================================================= */}
 
-                <section className="hero" id="top">
+                        <section className="hero" id="top">
 
           <div className="hero-glow hero-glow-one" />
           <div className="hero-glow hero-glow-two" />
@@ -4814,9 +4814,9 @@ const heroProduct = useMemo(
             <span className="hero-eyebrow-plain">PREMIUM PHONE ACCESSORIES</span>
 
             <h1>
-              Top Quality<br />
-              <em>Phone Accessories &amp; Gadgets</em>
-            </h1>
+  Top Quality<br />
+  <em>Phone<br />Accessories &amp; Gadgets</em>
+</h1>
 
             <p>Keep your device safe, stylish and powered up.</p>
 
@@ -4839,25 +4839,6 @@ const heroProduct = useMemo(
 
           </div>
 
-          <div className="hero-art">
-              <div className="hero-product">
-                <img src={getProductImage(heroProduct)} alt={heroProduct.name} />
-                <div className="hero-product-tag">
-                  <strong>{heroProduct.name}</strong>
-                  <span>{money(heroProduct.price)}</span>
-                </div>
-              </div>
-            ) : (
-              <div className="hero-message-panel">
-                <div className="hero-message-copy">
-                  <span className="hero-message-line">PREMIUM</span>
-                  <span className="hero-message-line hero-message-accent">AND QUALITY</span>
-                  <span className="hero-message-line">ACCESSORIES</span>
-                </div>
-              </div>
-            )}
-          </div>
-
         </section>
 
         {/* =================================================
@@ -4870,6 +4851,7 @@ const heroProduct = useMemo(
             <div>
               <span className="section-kicker">Shop by category</span>
               <h2>Shop by category</h2>
+              <span className="section-kicker">Shop by category</span>
             </div>
 
             <button
