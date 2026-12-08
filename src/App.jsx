@@ -4840,7 +4840,6 @@ const heroProduct = useMemo(
           </div>
 
           <div className="hero-art">
-            {heroProduct ? (
               <div className="hero-product">
                 <img src={getProductImage(heroProduct)} alt={heroProduct.name} />
                 <div className="hero-product-tag">
