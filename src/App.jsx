@@ -4868,14 +4868,9 @@ const heroProduct = useMemo(
                 <span className="hero-message-line hero-message-small">ARE SCREAMING</span>
                 <span className="hero-message-line hero-message-here">HERE<span>.</span></span>
               </div>
-
-              <div className="hero-message-bottom">
-                <span>Made for your everyday</span>
-                <span>Designed to stand out</span>
               </div>
             </div>
           </div>
-
         </section>
 
         {/* =================================================
