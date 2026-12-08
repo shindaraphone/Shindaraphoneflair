@@ -46,6 +46,22 @@ function Icon({ name, size = 20 }) {
     </svg>
   );
 }
+const CHAT_FAQ = [
+  {
+    q: "How do I place an order?",
+    a: "Add items to your cart, tap Order Cart on WhatsApp, confirm your name and phone number, then continue to WhatsApp. We confirm availability and delivery details with you there.",
+  },
+  {
+    q: "How much is delivery?",
+    a: "Delivery time and fee depend on your state. We confirm both with you on WhatsApp when you place your order.",
+  },
+  {
+    q: "Is an item in stock?",
+    a: "Each product page shows how many are available. If you're not sure, message us on WhatsApp and we'll check for you.",
+  },
+  { q: "Track my order", action: "orders" },
+];
+
 const NIGERIA_LOCATIONS = {
   Abia: [
     "Aba North", "Aba South", "Arochukwu", "Bende", "Ikwuano", "Isiala Ngwa North",
@@ -1388,7 +1404,8 @@ export default function App() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [accountView, setAccountView] = useState("menu");
   const [headerSearchOpen, setHeaderSearchOpen] = useState(false);
-
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatAnswer, setChatAnswer] = useState(null);
 
   const noticeTimer = useRef(null);
 
@@ -3828,6 +3845,11 @@ const heroProduct = useMemo(
 
 
   return (
+    const chatWhatsAppHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  routedProductId && selectedProduct
+    ? `Hi! I have a question about "${selectedProduct.name}" (${money(selectedProduct.price)}) on Shindara PhoneFlair.`
+    : "Hi! I have a question about Shindara PhoneFlair."
+)}`;
     <div className="app">
 
       {/* ===================================================
@@ -6190,17 +6212,68 @@ const heroProduct = useMemo(
           WHATSAPP FLOATING BUTTON
           =================================================== */}
 
-      <a
-        className="whatsapp-floating"
-        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-          "Hi! I have a question about a product on Shindara PhoneFlair."
-        )}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with us on WhatsApp"
-      >
-        <span>💬</span>
-      </a>
+      <button
+  className="chat-fab"
+  onClick={() => setChatOpen((open) => !open)}
+  aria-label="Chat assistant"
+>
+  {chatOpen ? "×" : <Icon name="chat" size={26} />}
+</button>
+
+{chatOpen && (
+  <div className="chat-panel" role="dialog" aria-label="Shindara assistant">
+    <div className="chat-head">
+      <div>
+        <strong>Shindara Assistant</strong>
+        <span>Quick answers, or chat with us</span>
+      </div>
+      <button onClick={() => setChatOpen(false)} aria-label="Close chat">×</button>
+    </div>
+
+    <div className="chat-body">
+      <div className="chat-bubble bot">Hi, how can we help you today?</div>
+      {chatAnswer && (
+        <>
+          <div className="chat-bubble user">{chatAnswer.q}</div>
+          <div className="chat-bubble bot">{chatAnswer.a}</div>
+        </>
+      )}
+    </div>
+
+    <div className="chat-quick">
+      {CHAT_FAQ.map((item) => (
+        <button
+          key={item.q}
+          onClick={() => {
+            if (item.action === "orders") {
+              setChatOpen(false);
+              if (user) {
+                setModal("orders");
+              } else {
+                setAuthMode("login");
+                resetAuthForm();
+                setModal("auth");
+              }
+              return;
+            }
+            setChatAnswer(item);
+          }}
+        >
+          {item.q}
+        </button>
+      ))}
+    </div>
+
+    <a
+      className="chat-wa"
+      href={chatWhatsAppHref}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Chat with us on WhatsApp
+    </a>
+  </div>
+)}
 
       {/* ===================================================
           NOTICE
