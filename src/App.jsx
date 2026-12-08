@@ -3843,13 +3843,13 @@ const heroProduct = useMemo(
      RENDER
      ======================================================= */
 
-
-  return (
-    const chatWhatsAppHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+const chatWhatsAppHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   routedProductId && selectedProduct
     ? `Hi! I have a question about "${selectedProduct.name}" (${money(selectedProduct.price)}) on Shindara PhoneFlair.`
     : "Hi! I have a question about Shindara PhoneFlair."
 )}`;
+
+  return (
     <div className="app">
 
       {/* ===================================================
