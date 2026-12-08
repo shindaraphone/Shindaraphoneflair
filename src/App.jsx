@@ -4804,7 +4804,7 @@ const heroProduct = useMemo(
             HERO
             ================================================= */}
 
-        <section className="hero" id="top">
+                <section className="hero" id="top">
 
           <div className="hero-glow hero-glow-one" />
           <div className="hero-glow hero-glow-two" />
@@ -4818,9 +4818,7 @@ const heroProduct = useMemo(
               <em>Phone Accessories &amp; Gadgets</em>
             </h1>
 
-            <p>
-              Keep your device safe, stylish and powered up.
-            </p>
+            <p>Keep your device safe, stylish and powered up.</p>
 
             <div className="hero-buttons">
               <button className="btn-primary hero-btn" onClick={() => scrollToSection("shop")}>
@@ -4834,44 +4832,33 @@ const heroProduct = useMemo(
             </div>
 
             <div className="hero-trust">
-  <div><span className="hero-trust-icon"><Icon name="shield" size={16} /></span>Quality Products</div>
-  <div><span className="hero-trust-icon"><Icon name="truck" size={16} /></span>Fast Delivery</div>
-  <div><span className="hero-trust-icon"><Icon name="chat" size={16} /></span>WhatsApp Ordering</div>
-</div>
+              <div><span className="hero-trust-icon"><Icon name="shield" size={16} /></span>Quality Products</div>
+              <div><span className="hero-trust-icon"><Icon name="truck" size={16} /></span>Fast Delivery</div>
+              <div><span className="hero-trust-icon"><Icon name="chat" size={16} /></span>WhatsApp Ordering</div>
+            </div>
 
           </div>
 
           <div className="hero-art">
-  {heroProduct ? (
-    <div className="hero-product">
-      <img src={getProductImage(heroProduct)} alt={heroProduct.name} />
-      <div className="hero-product-tag">
-        <strong>{heroProduct.name}</strong>
-        <span>{money(heroProduct.price)}</span>
-      </div>
-    </div>
-  ) : (
-    <div className="hero-message-panel">
-      <div className="hero-message-copy">
-        <span className="hero-message-line">PREMIUM</span>
-        <span className="hero-message-line hero-message-accent">AND QUALITY</span>
-        <span className="hero-message-line">ACCESSORIES</span>
-      </div>
-    </div>
-  )}
-</div>
-
-              <div className="hero-message-copy" aria-label="Premium and quality accessories are screaming here">
-                <span className="hero-message-line">PREMIUM</span>
-                <span className="hero-message-line hero-message-accent">AND QUALITY</span>
-                <span className="hero-message-line">ACCESSORIES</span>
-                <span className="hero-message-line hero-message-small">ARE SCREAMING</span>
-                <span className="hero-message-line hero-message-here">HERE<span>.</span></span>
+            {heroProduct ? (
+              <div className="hero-product">
+                <img src={getProductImage(heroProduct)} alt={heroProduct.name} />
+                <div className="hero-product-tag">
+                  <strong>{heroProduct.name}</strong>
+                  <span>{money(heroProduct.price)}</span>
+                </div>
               </div>
+            ) : (
+              <div className="hero-message-panel">
+                <div className="hero-message-copy">
+                  <span className="hero-message-line">PREMIUM</span>
+                  <span className="hero-message-line hero-message-accent">AND QUALITY</span>
+                  <span className="hero-message-line">ACCESSORIES</span>
+                </div>
               </div>
             )}
           </div>
-            
+
         </section>
 
         {/* =================================================
