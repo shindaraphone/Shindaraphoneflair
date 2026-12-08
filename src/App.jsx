@@ -10,7 +10,6 @@ import React, {
   useRef,
   useState,
 } from "react";
-import ChristmasEffects from "./ChristmasEffects";
 import { supabase } from "./supabaseClient.js";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import "./shindara-redesign.css";
