@@ -25,7 +25,27 @@ const generateTrackingNumber = () =>
     .toString(36)
     .slice(2, 7)
     .toUpperCase()}`;
+const ICONS = {
+  search: <><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></>,
+  user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></>,
+  cart: <><path d="M3 4h2l2.4 11h10.2L20 7H6" /><circle cx="9" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></>,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  home: <path d="M4 11l8-7 8 7v9H4z" />,
+  grid: <><rect x="4" y="4" width="7" height="7" /><rect x="13" y="4" width="7" height="7" /><rect x="4" y="13" width="7" height="7" /><rect x="13" y="13" width="7" height="7" /></>,
+  truck: <><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7" /><circle cx="7" cy="18" r="1.7" /><circle cx="17" cy="18" r="1.7" /></>,
+  shield: <><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>,
+  chat: <path d="M4 5h16v11H9l-5 4z" />,
+  lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></>,
+  headset: <><path d="M4 14v-2a8 8 0 0116 0v2" /><rect x="3" y="14" width="4" height="6" rx="1" /><rect x="17" y="14" width="4" height="6" rx="1" /></>,
+};
 
+function Icon({ name, size = 20 }) {
+  return (
+    <svg className="ic" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      {ICONS[name]}
+    </svg>
+  );
+}
 const NIGERIA_LOCATIONS = {
   Abia: [
     "Aba North", "Aba South", "Arochukwu", "Bende", "Ikwuano", "Isiala Ngwa North",
@@ -3509,7 +3529,10 @@ export default function App() {
 
 
   const trendingProducts = useMemo(() => products.slice(0, 8), [products]);
-
+const heroProduct = useMemo(
+  () => products.find((p) => getProductImage(p) && Number(p.stock || 0) > 0),
+  [products]
+);
   const photoReviews = useMemo(
     () => reviews.filter((r) => r.photo_url).slice(0, 8),
     [reviews]
@@ -3897,7 +3920,7 @@ export default function App() {
             scrollToSection("shop");
           }}
         >
-          <span>⌕</span>
+          <span><Icon name="search" size={18} /></span>
           <input
             type="search"
             value={search}
@@ -3919,7 +3942,7 @@ export default function App() {
               }
             }}
           >
-            <span className="header-account-icon">{user ? "◉" : "↗"}</span>
+            <span className="header-account-icon"><Icon name="user" /></span>
             <span className="account-label">
               {user ? profile?.full_name?.split(" ")[0] || "Account" : "Sign in"}
             </span>
@@ -3930,7 +3953,7 @@ export default function App() {
             onClick={() => navigate("/cart")}
             aria-label="Shopping cart"
           >
-            <span className="cart-icon">🛒</span>
+            <span className="cart-icon"><Icon name="cart" /></span>
             <span className="cart-label">Cart</span>
             {cartCount > 0 && (
               <b className={`cart-count ${cartBounce ? "count-pop" : ""}`}>{cartCount}</b>
@@ -3942,7 +3965,7 @@ export default function App() {
             onClick={() => setMobileMenu((value) => !value)}
             aria-label="Menu"
           >
-            {mobileMenu ? "×" : "☰"}
+            {mobileMenu ? "×" : <Icon name="menu" />}
           </button>
         </div>
       </header>
@@ -4811,19 +4834,32 @@ export default function App() {
             </div>
 
             <div className="hero-trust">
-              <div><span className="hero-trust-icon">🛡</span>Quality Products</div>
-              <div><span className="hero-trust-icon">🚚</span>Fast Delivery</div>
-              <div><span className="hero-trust-icon">💬</span>WhatsApp Ordering</div>
-            </div>
+  <div><span className="hero-trust-icon"><Icon name="shield" size={16} /></span>Quality Products</div>
+  <div><span className="hero-trust-icon"><Icon name="truck" size={16} /></span>Fast Delivery</div>
+  <div><span className="hero-trust-icon"><Icon name="chat" size={16} /></span>WhatsApp Ordering</div>
+</div>
 
           </div>
 
           <div className="hero-art">
-            <div className="hero-message-panel">
-              <div className="hero-message-top">
-                <span>SHINDARA PHONEFLAIR</span>
-                <span className="hero-message-edition">THE ACCESSORY EDIT</span>
-              </div>
+  {heroProduct ? (
+    <div className="hero-product">
+      <img src={getProductImage(heroProduct)} alt={heroProduct.name} />
+      <div className="hero-product-tag">
+        <strong>{heroProduct.name}</strong>
+        <span>{money(heroProduct.price)}</span>
+      </div>
+    </div>
+  ) : (
+    <div className="hero-message-panel">
+      <div className="hero-message-copy">
+        <span className="hero-message-line">PREMIUM</span>
+        <span className="hero-message-line hero-message-accent">AND QUALITY</span>
+        <span className="hero-message-line">ACCESSORIES</span>
+      </div>
+    </div>
+  )}
+</div>
 
               <div className="hero-message-copy" aria-label="Premium and quality accessories are screaming here">
                 <span className="hero-message-line">PREMIUM</span>
@@ -4851,7 +4887,7 @@ export default function App() {
           <div className="section-heading">
             <div>
               <span className="section-kicker">Shop by category</span>
-              <h2>Find your <em>essential.</em></h2>
+              <h2>Shop by category</h2>
             </div>
 
             <button
@@ -4908,7 +4944,7 @@ export default function App() {
             <div className="section-heading">
               <div>
                 <span className="section-kicker">Trending now</span>
-                <h2>Everyone's <em>picking these.</em></h2>
+                <h2>Best sellers</h2>
               </div>
             </div>
 
@@ -4934,6 +4970,17 @@ export default function App() {
                     </div>
                     <span className="trending-card-name">{product.name}</span>
                     <strong className="trending-card-price">{money(product.price)}</strong>
+                    {(() => {
+  const s = getProductRatingSummary(product.id);
+  return s.count > 0 ? (
+    <span className="card-rating">
+      <span className="stars">
+        {"★".repeat(Math.round(s.average))}{"☆".repeat(5 - Math.round(s.average))}
+      </span>{" "}
+      ({s.count})
+    </span>
+  ) : null;
+})()}
                     {stock <= 0 && <span className="sold-out">Sold out</span>}
                   </button>
                 );
@@ -4957,7 +5004,7 @@ export default function App() {
 
             <div className="shop-tools">
               <div className="search-box">
-                <span>⌕</span>
+                <span><Icon name="search" size={18} /></span>
                 <input
                   type="search"
                   value={search}
@@ -5133,35 +5180,23 @@ export default function App() {
             ================================================= */}
 
         <section className="trust-strip-full">
-          <div className="trust-strip-item">
-            <span>🚚</span>
-            <div>
-              <strong>Fast Delivery</strong>
-              <small>Get your orders delivered to your doorstep.</small>
-            </div>
-          </div>
-          <div className="trust-strip-item">
-            <span>🔒</span>
-            <div>
-              <strong>Secure Checkout</strong>
-              <small>Your information and payment are always safe.</small>
-            </div>
-          </div>
-          <div className="trust-strip-item">
-            <span>🛒</span>
-            <div>
-              <strong>Easy Shopping</strong>
-              <small>Browse, add to cart, and checkout in just a few clicks.</small>
-            </div>
-          </div>
-          <div className="trust-strip-item">
-            <span>🎧</span>
-            <div>
-              <strong>Customer Support</strong>
-              <small>We're here to help whenever you need us.</small>
-            </div>
-          </div>
-        </section>
+  <div className="trust-strip-item">
+    <span><Icon name="truck" size={24} /></span>
+    <div><strong>Fast Delivery</strong><small>Get your orders delivered to your doorstep.</small></div>
+  </div>
+  <div className="trust-strip-item">
+    <span><Icon name="lock" size={24} /></span>
+    <div><strong>Secure Checkout</strong><small>Your information and payment are always safe.</small></div>
+  </div>
+  <div className="trust-strip-item">
+    <span><Icon name="cart" size={24} /></span>
+    <div><strong>Easy Shopping</strong><small>Browse, add to cart, and checkout in just a few clicks.</small></div>
+  </div>
+  <div className="trust-strip-item">
+    <span><Icon name="headset" size={24} /></span>
+    <div><strong>Customer Support</strong><small>We're here to help whenever you need us.</small></div>
+  </div>
+</section>
 
         {/* =================================================
             CUSTOMER PHOTO WALL
@@ -5347,18 +5382,18 @@ export default function App() {
 
       <nav className="bottom-tabs">
         <button className="bottom-tab active" onClick={() => scrollToSection("top")}>
-          <span>⌂</span>
+          <span><Icon name="home" /></span>
           Home
         </button>
 
         <button className="bottom-tab" onClick={() => navigate("/categories")}>
-          <span>▦</span>
+          <span><Icon name="grid" /></span>
           Categories
         </button>
 
         <button className="bottom-tab" onClick={() => navigate("/cart")}>
           <span className="bottom-tab-cart-icon">
-            🛒
+            <Icon name="cart" />
             {cartCount > 0 && <b className="bottom-tab-count">{cartCount}</b>}
           </span>
           Cart
@@ -5376,7 +5411,7 @@ export default function App() {
             }
           }}
         >
-          <span>◉</span>
+          <span><Icon name="user" /></span>
           Account
         </button>
       </nav>
