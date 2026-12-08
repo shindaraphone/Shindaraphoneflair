@@ -2005,3 +2005,64 @@ body,
 body {
   margin: 0;
 }
+
+/* SHINDARA PHONEFLAIR CHRISTMAS THEME */
+
+body {
+  padding-top: 38px;
+}
+
+/* Christmas announcement */
+body::after {
+  content: "🎄 MERRY CHRISTMAS FROM SHINDARA PHONEFLAIR 🎁";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 38px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, #750000, #c51e28, #750000);
+  color: #ffe49a;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  z-index: 99999;
+  pointer-events: none;
+  box-shadow: 0 2px 12px #c51e2866;
+}
+
+/* Falling snow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, white 99%, transparent),
+    radial-gradient(2px 2px at 90px 80px, white 99%, transparent),
+    radial-gradient(3px 3px at 150px 150px, white 99%, transparent),
+    radial-gradient(2px 2px at 220px 40px, white 99%, transparent);
+  background-size: 250px 200px;
+  animation: shindaraSnow 8s linear infinite;
+}
+
+@keyframes shindaraSnow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 80px 400px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
